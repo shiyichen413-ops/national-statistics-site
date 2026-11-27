@@ -1,0 +1,236 @@
+/* China in Numbers — a statistical atlas look: paper, ink, and a
+   deep seal-red accent; serif display type for the headlines,
+   tabular figures everywhere a number appears. */
+
+:root {
+  --paper: oklch(97.5% 0.012 85);
+  --card: oklch(100% 0 0);
+  --ink: oklch(24% 0.02 60);
+  --muted: oklch(48% 0.02 60);
+  --line: oklch(88% 0.015 70);
+  --red: oklch(45% 0.16 25);
+  --red-soft: oklch(93% 0.04 25);
+  --gold: oklch(62% 0.12 75);
+  --teal: oklch(50% 0.09 195);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem 3rem; }
+
+header.site {
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 1.6rem;
+  padding: 1.1rem 0 0.9rem;
+}
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.brand em { color: var(--red); font-style: normal; }
+.tagline { color: var(--muted); margin: 0.15rem 0 0.8rem; }
+
+nav.pages { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+nav.pages a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+nav.pages a[aria-current="page"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0.4rem 0 0.6rem;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  margin: 2rem 0 0.7rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35rem;
+}
+.lede { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+}
+.fact {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+}
+.fact h3 {
+  margin: 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.fact-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0.3rem 0 0.15rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.fact-note { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin: 1.1rem 0;
+}
+.card h2, .card h3 { border: none; margin-top: 0.2rem; }
+
+.tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.tab {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+.tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+svg.chart { width: 100%; height: auto; display: block; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { fill: var(--muted); font-size: 12.5px; }
+svg .value { fill: var(--ink); font-size: 13px; font-weight: 700; }
+svg .line { fill: none; stroke: var(--red); stroke-width: 3; }
+svg .dot { fill: var(--red); stroke: #fff; stroke-width: 1.6; }
+svg .bar { fill: var(--red); }
+svg .slice-0 { fill: var(--red); }
+svg .slice-1 { fill: var(--gold); }
+svg .slice-2 { fill: var(--teal); }
+svg .donut-mid { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.swatch { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 3px; margin-right: 0.5em; }
+.swatch.slice-0 { background: var(--red); }
+.swatch.slice-1 { background: var(--gold); }
+.swatch.slice-2 { background: var(--teal); }
+ul.legend { list-style: none; padding: 0; margin: 0.6rem 0 0; }
+ul.legend li { padding: 0.2rem 0; }
+
+.split {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.4rem;
+  align-items: center;
+}
+@container (max-width: 640px) {
+  .split { grid-template-columns: 1fr; }
+}
+.card { container-type: inline-size; }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+table.data th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+table.data td.num, table.data th.num { text-align: right; }
+table.data tbody tr:hover { background: var(--red-soft); }
+
+.share-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 52px;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+.share-track {
+  background: var(--line);
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.share-fill { background: var(--red); height: 100%; border-radius: 999px; }
+.share-row .share-track { margin: 0; }
+
+select {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  max-width: 100%;
+}
+
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+.linkcard {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.linkcard:hover { border-color: var(--red); }
+.linkcard strong { font-family: Georgia, serif; font-size: 1.15rem; display: block; margin-bottom: 0.3rem; }
+.linkcard span { color: var(--muted); font-size: 0.95rem; }
+
+footer.site {
+  margin-top: 2.6rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.footnote { color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 560px) {
+  .fact-value { font-size: 1.3rem; }
+  .share-row { grid-template-columns: 96px 1fr 46px; }
+}
