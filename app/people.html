@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People &amp; Society — China in Numbers</title>
+<meta name="description" content="China's people in figures: births and deaths, ageing, health, education and connectivity, with sources.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">China <em>in Numbers</em></div>
+    <p class="tagline">A statistical atlas of the world’s most populous economy — every figure sourced, every chart drawn from the tables on these pages.</p>
+    <nav class="pages" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html" aria-current="page">People &amp; Society</a>
+      <a href="regions.html">Regions &amp; Cities</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Older, urban, and online: the people behind the totals</h1>
+    <p class="lede">The defining story of China’s statistics in the 2020s is demographic: births have fallen below deaths, one person in seven is over 65, and the average life now runs to 78 years — longer than in the United States, on a fraction of the income per head.</p>
+
+    <section class="facts" id="people-facts" aria-label="People and society figures"></section>
+
+    <section class="card">
+      <h2>An ageing age structure</h2>
+      <div id="age-bars"></div>
+      <p>Working-age people (15–64) still dominate, but their share shrinks every year: the 65-and-over group passed 14.7% in 2024 and is projected to keep climbing as the large cohorts born in the 1960s retire. The 0–14 share, 16.0%, already sits barely above the elderly share — a crossover no large country has passed through so quickly.</p>
+      <p class="footnote">Shares of total population by age group, 2024, World Bank (derived from UN Population Division data).</p>
+    </section>
+
+    <section class="card">
+      <h2>Why the population turned</h2>
+      <p>In 2024 China recorded 9.54 million births against 10.93 million deaths — a natural decrease of about 1.4 million people, the third consecutive year of decline. The fertility rate, 1.00 children per woman in the World Bank’s 2023 estimate, is among the lowest in the world despite the end of the one-child policy in 2016 and its replacement by a three-child policy in 2021. Marriage registrations, the leading indicator demographers watch, have fallen alongside.</p>
+      <p>Longer lives soften the picture: life expectancy reached 78.0 years in 2024 (81.0 for women, 75.2 for men), infant mortality is down to 4 per 1,000 births, and the health system fields 3.1 physicians and 5.6 hospital beds per 1,000 people.</p>
+    </section>
+
+    <section class="card">
+      <h2>Connected almost completely</h2>
+      <p>92 of every 100 people in China used the internet in 2024, and mobile subscriptions run at 131.8 per 100 people — most adults carry a phone, many carry two SIMs. Adult literacy stands at 96.7%, and primary classrooms average 16 pupils per teacher. The society the statistics describe is urban (67.0%), schooled, and permanently online.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p>China in Numbers — a statistical atlas. Sources: World Bank World Development Indicators; National Bureau of Statistics of China; WHO; UNESCO. Figures as published, November 2026.</p>
+  </footer>
+</div>
+
+<script type="module">
+  import { PEOPLE_FACTS, AGE_STRUCTURE } from './data.js';
+  import { fillFacts, shareBars } from './charts.js';
+
+  fillFacts(document.getElementById('people-facts'), PEOPLE_FACTS);
+  shareBars(document.getElementById('age-bars'), AGE_STRUCTURE);
+</script>
+</body>
+</html>
