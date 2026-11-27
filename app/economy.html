@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Economy — China in Numbers</title>
+<meta name="description" content="China's economy in figures: GDP growth and structure, trade, labour, industry and innovation, with sources.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">China <em>in Numbers</em></div>
+    <p class="tagline">A statistical atlas of the world’s most populous economy — every figure sourced, every chart drawn from the tables on these pages.</p>
+    <nav class="pages" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="economy.html" aria-current="page">Economy</a>
+      <a href="people.html">People &amp; Society</a>
+      <a href="regions.html">Regions &amp; Cities</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>An $18.75 trillion economy, still growing at 5%</h1>
+    <p class="lede">China’s economy grew 5.0% in 2024 — slower than the double-digit years, on a base fifteen times larger than in 2000. Services now produce more than half of output, and the country exports more goods, builds more cars and files more patents than any other.</p>
+
+    <section class="facts" id="economy-facts" aria-label="Economy figures"></section>
+
+    <section class="card">
+      <h2>GDP, 2000–2024</h2>
+      <svg class="chart" id="gdp-chart" role="img" aria-label="Bar chart of GDP in current US dollars"></svg>
+      <p class="footnote">Current US$ trillions. World Bank, World Development Indicators; 2024 figure is the IMF estimate published in the Destatis country profile. China’s GDP passed Germany’s in 2007 and Japan’s in 2010.</p>
+    </section>
+
+    <section class="card">
+      <h2>What the economy is made of</h2>
+      <div class="split">
+        <div>
+          <svg id="structure-donut" role="img" aria-label="Donut chart of GDP by sector"></svg>
+          <ul class="legend" id="structure-legend"></ul>
+        </div>
+        <div>
+          <p>The “workshop of the world” is now mostly a services economy: retail, logistics, finance, software and public services together outweigh industry and agriculture combined. Industry — manufacturing, mining, utilities and construction — still contributes 36.5% of GDP, a share no other large economy matches, and farming has fallen to 6.8% even though China remains the world’s largest agricultural producer by value.</p>
+          <p>That structure explains the trade figures: $3.58 trillion of goods exports in 2024, led by electronics, machinery, electric vehicles and batteries — and 27.5 million passenger cars built in a single year, more than the next two countries combined.</p>
+        </div>
+      </div>
+      <p class="footnote">Shares of GDP by sector, 2024, National Bureau of Statistics of China.</p>
+    </section>
+
+    <section class="card">
+      <h2>The labour market in one paragraph</h2>
+      <p>A labour force of 779.6 million people — larger than the entire population of Europe — with unemployment at 4.6% on the World Bank’s modelled measure (2024). Youth unemployment runs higher, at about 15% for ages 16–24 on the NBS measure excluding students, which is why graduate employment leads the economic news most summers.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p>China in Numbers — a statistical atlas. Sources: World Bank World Development Indicators; National Bureau of Statistics of China; IMF World Economic Outlook; WIPO. Figures as published, November 2026.</p>
+  </footer>
+</div>
+
+<script type="module">
+  import { ECONOMY_FACTS, GDP_SERIES, GDP_STRUCTURE } from './data.js';
+  import { fillFacts, barChart, donut } from './charts.js';
+
+  fillFacts(document.getElementById('economy-facts'), ECONOMY_FACTS);
+  barChart(document.getElementById('gdp-chart'), GDP_SERIES, { format: (v) => `$${v.toFixed(2)}T` });
+  donut(document.getElementById('structure-donut'), document.getElementById('structure-legend'), GDP_STRUCTURE);
+</script>
+</body>
+</html>
