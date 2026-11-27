@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regions &amp; Cities — China in Numbers</title>
+<meta name="description" content="China's 31 provinces ranked by population from the 2020 census, a province explorer, and the ten largest cities.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">China <em>in Numbers</em></div>
+    <p class="tagline">A statistical atlas of the world’s most populous economy — every figure sourced, every chart drawn from the tables on these pages.</p>
+    <nav class="pages" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People &amp; Society</a>
+      <a href="regions.html" aria-current="page">Regions &amp; Cities</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Thirty-one provinces, several of them countries in disguise</h1>
+    <p class="lede">Guangdong alone holds 126 million people — more than Japan. The 2020 census counted all 31 mainland province-level units; this page ranks them, lets you weigh each one against the whole, and lists the largest cities.</p>
+
+    <section class="card">
+      <h2>Province explorer</h2>
+      <p><label for="province-select">Choose a province or province-level unit:</label></p>
+      <select id="province-select" aria-label="Province"></select>
+      <div id="province-panel" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>All 31, ranked — 2020 census</h2>
+      <table class="data" id="province-table">
+        <thead><tr><th>#</th><th>Province / unit</th><th>Capital</th><th class="num">Population (M)</th><th class="num">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="footnote">Population in millions, seventh national census, 2020 (NBS). Shares are of the census mainland total of 1,411.78 million, which excludes Hong Kong, Macao and Taiwan.</p>
+    </section>
+
+    <section class="card">
+      <h2>The ten largest cities</h2>
+      <table class="data" id="city-table">
+        <thead><tr><th>#</th><th>City</th><th>Where</th><th class="num">Population (M)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="footnote">Administrative-area population, 2020 census (NBS). Chinese municipalities such as Chongqing govern wide areas including rural counties, so their totals run larger than a Western “city proper” — Chongqing’s 32 million people live in an area the size of Austria.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p>China in Numbers — a statistical atlas. Sources: National Bureau of Statistics of China, seventh national census (2020). Figures as published, November 2026.</p>
+  </footer>
+</div>
+
+<script type="module">
+  import { PROVINCES, BIG_CITIES, CENSUS_TOTAL } from './data.js';
+  import { wireProvinceExplorer } from './charts.js';
+
+  const sorted = [...PROVINCES].sort((a, b) => b.population - a.population);
+  document.querySelector('#province-table tbody').replaceChildren(
+    ...sorted.map((p, i) => {
+      const tr = document.createElement('tr');
+      const cells = [
+        String(i + 1),
+        p.name,
+        p.capital,
+        p.population.toFixed(2),
+        `${((p.population / CENSUS_TOTAL) * 100).toFixed(1)}%`,
+      ];
+      cells.forEach((c, j) => {
+        const td = document.createElement('td');
+        if (j >= 3) td.className = 'num';
+        td.textContent = c;
+        tr.append(td);
+      });
+      return tr;
+    }),
+  );
+
+  document.querySelector('#city-table tbody').replaceChildren(
+    ...BIG_CITIES.map((c, i) => {
+      const tr = document.createElement('tr');
+      [String(i + 1), c.name, c.note, c.population.toFixed(2)].forEach((v, j) => {
+        const td = document.createElement('td');
+        if (j === 3) td.className = 'num';
+        td.textContent = v;
+        tr.append(td);
+      });
+      return tr;
+    }),
+  );
+
+  wireProvinceExplorer(
+    document.getElementById('province-select'),
+    document.getElementById('province-panel'),
+    PROVINCES,
+    CENSUS_TOTAL,
+  );
+</script>
+</body>
+</html>
