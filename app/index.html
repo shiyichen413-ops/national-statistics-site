@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China in Numbers — a statistical atlas</title>
+<meta name="description" content="The essential statistics of China — population, economy, people and regions — with real figures, charts and sources.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site">
+    <div class="brand">China <em>in Numbers</em></div>
+    <p class="tagline">A statistical atlas of the world’s most populous economy — every figure sourced, every chart drawn from the tables on these pages.</p>
+    <nav class="pages" aria-label="Sections">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People &amp; Society</a>
+      <a href="regions.html">Regions &amp; Cities</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>One country, 1.41 billion stories — told in figures</h1>
+    <p class="lede">China’s population peaked in 2021 and is easing down; its economy is the world’s second largest and still growing at 5% a year; two in three of its people now live in cities. This atlas keeps the headline numbers — and the series behind them — in one place.</p>
+
+    <section class="facts" id="headline-facts" aria-label="Headline figures"></section>
+
+    <section class="card">
+      <h2>Three series that explain modern China</h2>
+      <div class="tabs" role="tablist" aria-label="Chart metric">
+        <button class="tab" data-metric="population" role="tab">Population</button>
+        <button class="tab" data-metric="gdp" role="tab">GDP</button>
+        <button class="tab" data-metric="urban" role="tab">Urbanisation</button>
+      </div>
+      <svg class="chart" id="main-chart" role="img" aria-label="Line chart of the selected series"></svg>
+      <p class="footnote" id="chart-caption"></p>
+    </section>
+
+    <h2>Explore the atlas</h2>
+    <div class="cards-3">
+      <a class="linkcard" href="economy.html"><strong>The Economy →</strong><span>$18.75 trillion of output, 56.7% of it services, the world’s largest goods exports — and the structure behind the totals.</span></a>
+      <a class="linkcard" href="people.html"><strong>People &amp; Society →</strong><span>An ageing, urban, connected population: 78 years of life expectancy, a fertility rate of 1.0, 92 internet users per 100 people.</span></a>
+      <a class="linkcard" href="regions.html"><strong>Regions &amp; Cities →</strong><span>31 provinces and province-level units ranked by population, an explorer for each one’s weight, and the ten largest cities.</span></a>
+    </div>
+
+    <section class="card">
+      <h2>How to read these numbers</h2>
+      <p>Figures are the latest published by their sources at the time of writing — mostly 2024, the most recent complete year. Where two official series differ slightly (the World Bank’s mid-year population estimate, 1,408,975,000, against the National Bureau of Statistics’ year-end count, 1,408.3 million), the pages say which one a number comes from. Nothing here is estimated by the site itself.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p>China in Numbers — a statistical atlas. Sources: World Bank World Development Indicators; National Bureau of Statistics of China; IMF World Economic Outlook; WHO. Figures as published, November 2026.</p>
+  </footer>
+</div>
+
+<script type="module">
+  import { HEADLINE, POPULATION_SERIES, GDP_SERIES, URBAN_SERIES } from './data.js';
+  import { fillFacts, wireMetricTabs } from './charts.js';
+
+  fillFacts(document.getElementById('headline-facts'), HEADLINE);
+  wireMetricTabs(
+    [...document.querySelectorAll('.tab')],
+    document.getElementById('main-chart'),
+    {
+      population: {
+        series: POPULATION_SERIES,
+        options: { format: (v) => v.toFixed(0), unit: ' M' },
+        caption: 'Population at year-end, millions (NBS). The line bends in 2021: China’s population peaked at 1,412.6 million and has fallen gently since, as deaths (10.93 million in 2024) outnumber births (9.54 million).',
+      },
+      gdp: {
+        series: GDP_SERIES,
+        options: { format: (v) => `$${v.toFixed(2)}T` },
+        caption: 'Gross domestic product, current US$ trillions (World Bank; 2024 IMF estimate). Output has multiplied fifteen-fold since 2000, passing Japan in 2010 to become the world’s second-largest economy.',
+      },
+      urban: {
+        series: URBAN_SERIES,
+        options: { format: (v) => `${v.toFixed(0)}%` },
+        caption: 'Share of the population living in urban areas, percent (NBS). In 2000 two in three Chinese lived in the countryside; by 2024 two in three live in cities — the largest migration in human history, mostly within one country.',
+      },
+    },
+  );
+</script>
+</body>
+</html>
